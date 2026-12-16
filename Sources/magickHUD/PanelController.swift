@@ -215,9 +215,11 @@ final class PanelController: NSObject, NSWindowDelegate {
     }
 
     /// `panel toggle` with dock options; hiding slides toward `to=`, else back into `from=`.
+    /// A `reason=summon` toggle (hotkey) focuses an unfocused panel instead of hiding it,
+    /// hiding only once it is already key.
     func toggle(_ t: HUDPanelTransition) {
         if mode == .parked { return unpark(takeFocus: t.reason == .click || t.reason == .summon) }
-        guard isShown else { return show(t) }
+        guard isShown && (t.reason != .summon || panel.isKeyWindow) else { return show(t) }
         var back = t
         if back.to == nil { back.to = t.from }
         hide(back)

@@ -226,4 +226,22 @@ final class ControlHostTests: XCTestCase {
         XCTAssertTrue(hostedState.hosted)
         XCTAssertTrue(hostedState.hasReleased)
     }
+
+    func testSummonToggleFocusesUnfocusedPanelInsteadOfHiding() {
+        panel.show(takeFocus: false)
+        XCTAssertTrue(panel.isShown)
+        XCTAssertFalse(panel.panel.isKeyWindow)
+
+        // A hotkey toggle (`reason=summon`) on a visible but unfocused panel focuses it instead of hiding.
+        let summon = send("panel", ["id": "tools", "action": "toggle", "reason": "summon"])
+        XCTAssertEqual(summon["ok"] as? Bool, true)
+        XCTAssertEqual(summon["visible"] as? Bool, true)
+        XCTAssertTrue(panel.isShown)
+
+        // A plain non-summon toggle on a visible panel still hides it.
+        let hide = send("panel", ["id": "tools", "action": "toggle", "reason": "click"])
+        XCTAssertEqual(hide["ok"] as? Bool, true)
+        XCTAssertEqual(hide["visible"] as? Bool, false)
+        XCTAssertFalse(panel.isShown)
+    }
 }
