@@ -6,6 +6,8 @@ All notable changes to magickHUD are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-16
+
 ### Added
 - Commands for MacHUD's search bar and Shortcuts page: Show magickHUD (`⌃⌥I`), Cancel All Image Jobs (with confirmation), and Clear Dropped Images.
 
