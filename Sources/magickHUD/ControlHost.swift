@@ -18,6 +18,17 @@ final class ControlHost: HUDPanelHost {
         HUDManifest.Panel(id: panelID, title: "magickHUD", symbol: "wand.and.stars",
                           defaultSize: HUDSize(PanelController.fullSize), compactSize: HUDSize(PanelController.compactSize),
                           capabilities: ["acceptsFileDrop"], verbs: verbs, settingsSchema: "settings.json", kind: .hover, order: 4),
+    ], commands: [
+        HUDCommand(id: "toggle", title: "Show magickHUD", help: "Show or hide the magickHUD panel.", panel: panelID,
+                   hotkey: HUDHotKey(key: "i", modifiers: ["control", "option"]),
+                   keywords: ["image", "imagemagick", "resize", "convert", "crop", "compress"]),
+        HUDCommand(id: "cancel-all", title: "Cancel All Image Jobs",
+                   help: "Stop all running ImageMagick jobs and remove partial outputs.",
+                   action: "cancel", confirm: true,
+                   keywords: ["stop", "abort", "imagemagick", "queue"]),
+        HUDCommand(id: "clear", title: "Clear Dropped Images",
+                   help: "Remove all images from magickHUD's drop zone.",
+                   action: "clear", keywords: ["reset", "empty", "drop"]),
     ])
 
     let manifest: HUDManifest

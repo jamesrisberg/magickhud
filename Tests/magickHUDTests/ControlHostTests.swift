@@ -188,4 +188,60 @@ final class ControlHostTests: XCTestCase {
             .deletingLastPathComponent().appendingPathComponent("Sources/magickHUD/Resources/machud.json")
         XCTAssertEqual(ControlHost.builtinManifest, try HUDManifest.decode(Data(contentsOf: url)))
     }
+
+    func testCommandHotKeysRegistersManifestChordsAndReportsInHello() throws {
+        var registered: [UInt32: HUDHotKey] = [:]
+        var nextID: UInt32 = 1
+        let registrar = HUDCommandHotKeys.Registrar(
+            register: { chord, _, _ in
+                let id = nextID
+                nextID += 1
+                registered[id] = chord
+                return id
+            },
+            unregister: { registered.removeValue(forKey: $0) }
+        )
+        let hostURL = dir.appendingPathComponent("host.json")
+
+        let hotKeys = HUDCommandHotKeys(runner: HUDCommandRunner(router: control.router),
+                                        enabled: true, hostURL: hostURL,
+                                        isAlive: { _ in true }, registrar: registrar)
+        control.router.commandHotKeys = hotKeys
+        hotKeys.start()
+        defer { hotKeys.stop() }
+
+        let expectedChords = ControlHost.builtinManifest.usableCommands.compactMap { $0.hotkey?.canonical }
+        XCTAssertEqual(registered.values.map(\.canonical), expectedChords)
+        XCTAssertEqual(registered.values.map(\.canonical), [HUDHotKey(key: "i", modifiers: ["control", "option"]).canonical])
+
+        let state = try XCTUnwrap(HUDCommandHotKeys.State(reply: send("hello", [:])))
+        XCTAssertEqual(state.registered, ["toggle"])
+        XCTAssertFalse(state.hosted)
+
+        try HUDMenuHost(pid: getpid() + 1, bundleID: "com.jrisberg.machud", hostsMenus: true, hostsHotkeys: true)
+            .write(to: hostURL)
+        hotKeys.evaluate()
+        XCTAssertTrue(registered.isEmpty)
+        let hostedState = try XCTUnwrap(HUDCommandHotKeys.State(reply: send("hello", [:])))
+        XCTAssertTrue(hostedState.hosted)
+        XCTAssertTrue(hostedState.hasReleased)
+    }
+
+    func testSummonToggleFocusesUnfocusedPanelInsteadOfHiding() {
+        panel.show(takeFocus: false)
+        XCTAssertTrue(panel.isShown)
+        XCTAssertFalse(panel.panel.isKeyWindow)
+
+        // A hotkey toggle (`reason=summon`) on a visible but unfocused panel focuses it instead of hiding.
+        let summon = send("panel", ["id": "tools", "action": "toggle", "reason": "summon"])
+        XCTAssertEqual(summon["ok"] as? Bool, true)
+        XCTAssertEqual(summon["visible"] as? Bool, true)
+        XCTAssertTrue(panel.isShown)
+
+        // A plain non-summon toggle on a visible panel still hides it.
+        let hide = send("panel", ["id": "tools", "action": "toggle", "reason": "click"])
+        XCTAssertEqual(hide["ok"] as? Bool, true)
+        XCTAssertEqual(hide["visible"] as? Bool, false)
+        XCTAssertFalse(panel.isShown)
+    }
 }

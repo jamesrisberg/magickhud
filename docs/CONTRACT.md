@@ -14,7 +14,9 @@ This page lists what magickHUD adds.
 - Manifest: `Sources/magickHUD/Resources/machud.json`: app `xyz.machud.magickhud`, socket `magickhud`, one panel
   `tools` (`kind: hover`, symbol `wand.and.stars`, default 720x560, compact 44x44, capabilities
   `acceptsFileDrop`, settings schema `settings.json`, dock `order` 4: after Scratch, Stash and
-  ffmpegHUD).
+  ffmpegHUD), plus `commands` (`toggle` with default shortcut `⌃⌥I`, `cancel-all` with `confirm: true`,
+  and `clear`). Shortcuts are registered through `HUDCommandHotKeys` so MacHUD hosts them while
+  running and magickHUD falls back to its manifest defaults when standalone.
 - Hover: MacHUD shows the panel while the pointer is over its dock button and hides it on leave.
   `panel show`/`hide`/`toggle` fade in 0.22 s / out 0.18 s and keep the last frame, mode, dropped
   files, form and jobs. Neither a socket show nor launch activates the app, and only
@@ -115,5 +117,5 @@ MAGICKHUD_SOCKET=magickhud-test build/magickHUD.app/Contents/Helpers/magickhud s
 | `--drop <paths>` | start with these images (the `action drop paths=` encoding: pipe-separated, percent-encoded) |
 | `--preset <id>` | start on that preset |
 | `--run` | run the preset on the dropped images (with `--snapshot`, the PNG is written after the run) |
-| `--snapshot <path.png>` | show the panel, write a PNG of it once it settles (dark stand-in for the glass) and quit; serves no control socket, announces nothing, registers no hotkey and adds no menu bar item, so it never touches a running instance |
+| `--snapshot <path.png>` | show the panel and write a PNG of it once it settles (dark stand-in for the glass); the app keeps running; serves no control socket, announces nothing, registers no hotkey and adds no menu bar item, so it never touches a running instance |
 | `--snapshot-mode compact` | picture the compact tile rather than the full panel |
