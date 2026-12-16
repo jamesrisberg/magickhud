@@ -6,6 +6,12 @@ All notable changes to magickHUD are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+- Commands for MacHUD's search bar and Shortcuts page: Show magickHUD (`⌃⌥I`), Cancel All Image Jobs (with confirmation), and Clear Dropped Images.
+
+### Changed
+- MacHUD now manages magickHUD's shortcut while running; magickHUD falls back to its default `⌃⌥I` when run standalone (HUDKit contract 0.6).
+
 ## [0.3.4] - 2026-11-14
 
 ### Changed

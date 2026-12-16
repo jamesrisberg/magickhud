@@ -15,5 +15,30 @@
       "settingsSchema": "settings.json",
       "order": 4
     }
+  ],
+  "commands": [
+    {
+      "id": "toggle",
+      "title": "Show magickHUD",
+      "help": "Show or hide the magickHUD panel.",
+      "panel": "tools",
+      "hotkey": {"key": "i", "modifiers": ["control", "option"]},
+      "keywords": ["image", "imagemagick", "resize", "convert", "crop", "compress"]
+    },
+    {
+      "id": "cancel-all",
+      "title": "Cancel All Image Jobs",
+      "help": "Stop all running ImageMagick jobs and remove partial outputs.",
+      "action": "cancel",
+      "confirm": true,
+      "keywords": ["stop", "abort", "imagemagick", "queue"]
+    },
+    {
+      "id": "clear",
+      "title": "Clear Dropped Images",
+      "help": "Remove all images from magickHUD's drop zone.",
+      "action": "clear",
+      "keywords": ["reset", "empty", "drop"]
+    }
   ]
 }

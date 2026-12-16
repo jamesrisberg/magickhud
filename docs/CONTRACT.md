@@ -14,7 +14,9 @@ This page lists what magickHUD adds.
 - Manifest: `Sources/magickHUD/Resources/machud.json`: app `xyz.machud.magickhud`, socket `magickhud`, one panel
   `tools` (`kind: hover`, symbol `wand.and.stars`, default 720x560, compact 44x44, capabilities
   `acceptsFileDrop`, settings schema `settings.json`, dock `order` 4: after Scratch, Stash and
-  ffmpegHUD).
+  ffmpegHUD), plus `commands` (`toggle` with default shortcut `⌃⌥I`, `cancel-all` with `confirm: true`,
+  and `clear`). Shortcuts are registered through `HUDCommandHotKeys` so MacHUD hosts them while
+  running and magickHUD falls back to its manifest defaults when standalone.
 - Hover: MacHUD shows the panel while the pointer is over its dock button and hides it on leave.
   `panel show`/`hide`/`toggle` fade in 0.22 s / out 0.18 s and keep the last frame, mode, dropped
   files, form and jobs. Neither a socket show nor launch activates the app, and only
